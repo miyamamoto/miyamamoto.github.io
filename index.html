@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sunny Spot Cat（ひだまりねこ）</title><meta name="description" content="A free desktop pet for Mac and Windows. A tiny cat naps, kneads and plays on top of your windows. ウィンドウの上で暮らす、小さなねこ。Mac と Windows の、無料のデスクトップペットです。"><link rel="canonical" href="https://miyamamoto.github.io/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sunny Spot Cat"><meta property="og:title" content="Sunny Spot Cat / ひだまりねこ"><meta property="og:description" content="A free desktop pet for Mac and Windows. A tiny cat naps, kneads and plays on top of your windows. ウィンドウの上で暮らす、小さなねこ。Mac と Windows の、無料のデスクトップペットです。"><meta property="og:url" content="https://miyamamoto.github.io/"><meta property="og:image" content="https://miyamamoto.github.io/hidamaricat/media/share/en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Sunny Spot Cat", "alternateName": ["ひだまりねこ"], "url": "https://miyamamoto.github.io/"}</script><link rel="icon" type="image/png" sizes="192x192" href="/hidamaricat/media/icon.png"><style>
+:root{color-scheme:light dark;--bg:#fbf7f1;--card:#fff;--fg:#2b2622;--muted:#766c64;--line:#ece3d8;--accent:#a4540f;--soft:#fcefe0;
+--shadow:0 1px 2px rgba(70,45,20,.05),0 10px 30px rgba(70,45,20,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1918;--card:#24211f;--fg:#f2ede7;--muted:#b2a89f;--line:#36312d;--accent:#f0ad6a;--soft:#33281f;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI","Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+/* 日本語・中国語・韓国語は、言葉の途中で折らない（「ね／こが住みつきました」と折れていた） */
+h1,h2,h3,.charm,.what,.lead{text-wrap:balance}
+:lang(ja) :is(h1,h2,h3,.charm,.what,.lead),:lang(zh) :is(h1,h2,h3,.charm,.what,.lead){word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.narrow{max-width:720px}
+/* 上の帯は、いつも見える（どこからでもダウンロードへ） */
+.topwrap{position:sticky;top:0;z-index:20;background:var(--bg)}
+#get,section{scroll-margin-top:72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.dl{padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:7px}
+.top a.sub{color:var(--muted);text-decoration:none;font-size:.9rem}
+.top a.xlink{color:var(--muted);text-decoration:none;font-size:1.05rem;line-height:1;padding:4px 6px;border-radius:8px}.top a.xlink:hover{color:var(--fg)}
+.hero{text-align:center;padding:clamp(20px,4vw,44px) 0 0}
+.hero .icon{width:104px;height:104px;border-radius:23px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:clamp(2.1rem,6vw,3.25rem);line-height:1.2}
+.hero p{font-size:1.15rem;color:var(--muted);margin:0 auto;max-width:34em}
+/* いちばん上: 大きなねこが、動画のふちに立つ（前は大きな肉球のアイコンで、最初の画面に、ねこの顔が見えなかった。2026-12-26 の見直し） */
+.stage{position:relative;max-width:980px;margin:clamp(12px,2vw,20px) auto 0}
+.perch{display:block;position:relative;z-index:1;width:clamp(150px,17vw,210px);height:auto;margin:0 auto -3px;pointer-events:none}
+/* 動画の場所は、読みこむ前に空けておく（下がずれない）。640px は、動画を出し分けるスクリプトと同じ境い目 */
+.promo{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;margin:0;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#d9e5f2}
+@media (max-width:640px){.promo{aspect-ratio:1}}
+/* 動きを止める・動かす（動画と、動く絵をまとめて） */
+.motion{position:absolute;inset-inline-end:10px;bottom:10px;z-index:2;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(43,38,34,.72);color:#fff;cursor:pointer}
+.motion svg{display:block;width:18px;height:18px;margin:auto}.motion .go,.motion.off .stop{display:none}.motion.off .go{display:block}
+.motion[hidden]{display:none}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shots figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:10px}
+.hero p.charm{font-size:clamp(1.35rem,3.6vw,1.9rem);font-weight:700;line-height:1.4;color:var(--fg);margin-bottom:10px}
+.hero p.what{font-size:1rem}
+.hero p.soon{font-size:.9rem;margin-top:10px}
+@media (min-width:721px){.hero{padding-top:24px}.hero p.what{max-width:none;font-size:1.1rem;color:var(--fg)}.hero p.soon{max-width:none}#get{scroll-margin-top:400px}}
+.gather{text-align:center}
+.gather .scene video{display:block;width:100%;height:auto;aspect-ratio:1488/184}
+/* 写真は、ねこと窓の上の辺だけに切り抜いてある。Windows の写真は 1 倍の画面なので、大きくしすぎない（ぼやけない） */
+.lead{max-width:36em;margin:-6px auto 28px;text-align:center;color:var(--muted)}
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.season{position:absolute;left:10px;top:8px;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:#5b5148;font-size:.78rem;font-weight:600;line-height:1.6}
+/* 2 列。最後の 1 枚（15 枚め・流れ星の「おやすみ」）は、まん中に大きく。携帯では、横にめくる（縦に 15 枚ならぶと長すぎた） */
+@media (min-width:721px){.gallery{grid-template-columns:1fr 1fr}.gallery li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(100%,720px)}}
+@media (max-width:720px){.gallery{grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:min(72vw,400px);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 18px;scroll-padding-inline:20px}.gallery li{scroll-snap-align:start}}
+.scene{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#EEF3FA;box-shadow:var(--shadow)}
+.scene picture{display:block}
+/* どの絵も左の 3 割ほどは何もないので、右を大きく見せる（ねこを大きく） */
+.scene img{display:block;width:100%;height:auto;aspect-ratio:420/115;object-fit:cover;object-position:93% 50%}
+.gallery .g-flower-nemophila img{object-position:50% 50%}
+/* 窓の上の辺。絵の下には 6.5pt（幅の 2.6%・集会の動画は 1.8%）の空きがあるので、その分だけ上げて、ねこの足のすぐ下に引く
+   （絵のすぐ下に引いていて、どのねこも、辺から浮いて見えた。2026-12-22 の Opus 5.6 の見直し） */
+.scene::after{content:"";display:block;position:relative;margin-top:-2.6%;box-sizing:content-box;height:12px;padding-bottom:2.6%;background:#fff;border-top:1px solid #dfe4ea}
+.gather .scene::after{margin-top:-1.8%;padding-bottom:1.8%}
+.gallery .scene::after{margin-top:-3.9%;padding-bottom:3.9%}
+@media (min-width:721px){.gallery li:last-child img{aspect-ratio:630/115}.gallery li:last-child::after{margin-top:-2.6%;padding-bottom:2.6%}}
+@media (max-width:720px){.gather .scene{margin:0 -20px;border-radius:0;border-inline:0}.gather .scene video{aspect-ratio:744/184;object-fit:cover;object-position:50% 50%}.gather .scene::after{margin-top:-3.6%;padding-bottom:3.6%}}
+section{padding:clamp(64px,8vw,104px) 0 0}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.35;margin:0 0 18px;text-align:center}
+.faq{list-style:none;margin:0 auto;padding:0;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+.faq .card{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center}
+.faq .card.text{grid-template-columns:1fr}
+.faq h3{font-size:1.05rem;line-height:1.5;margin:0 0 6px}
+.faq p{margin:0}
+.faq img{display:block;width:100%;height:auto;border-radius:10px;background:var(--soft)}
+.walk{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 20px;border-radius:14px}
+.contact{text-align:center;max-width:520px;margin:0 auto}
+.contact p{margin:0 0 14px;color:var(--muted)}
+/* なでる・えらぶ（2026-12-22。大きなねこの絵が、ページに 1 枚もなかった） */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 auto}
+.duo img,.coats img{display:block;width:100%;height:auto;border-radius:14px;background:#EEF3FA;border:1px solid var(--line)}
+.coats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px}
+.coats li{text-align:center;font-size:.9rem;color:var(--muted)}
+.coats span{display:block;margin-top:8px;line-height:1.4;text-wrap:balance}
+.cta{position:relative;margin:150px 0 0;padding:44px 20px 36px;text-align:center;background:var(--soft);border-radius:22px}
+.cta::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:150px;aspect-ratio:600/354;margin-left:-75px;background:url(../media/perch.webp) center/contain no-repeat}
+.cta h2{margin:0}
+.cta .free{margin:8px 0 0;font-weight:600}
+.soon{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.os{direction:ltr;margin:12px auto 0!important}
+/* 携帯で来た人へ（パソコンのアプリなので、このページをパソコンに送ってもらう） */
+.topc{display:none}[data-os=phone] .topc{display:block;margin:18px 0 0}
+.hero .topc p{font-size:1rem;text-wrap:balance}
+:lang(ja) .topc p,:lang(zh) .topc p{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.send{margin-top:10px;padding:12px 24px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+.share{margin:18px 0 0;padding:8px 20px;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+.share[hidden]{display:none}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin:22px 0 0}
+/* 来た人のパソコンのほうを先に（言葉で並びを決めていないページだけ） */
+[data-os=win] .auto .win,[data-os=mac] .auto .mac{order:-1}
+.badge-link img{display:block;height:52px;width:auto}
+.store{display:inline-flex;align-items:center;gap:12px;min-width:212px;padding:10px 20px;border-radius:14px;background:var(--fg);color:var(--bg);text-decoration:none;text-align:start;direction:ltr;transition:transform .15s}
+.store:hover{transform:translateY(-1px)}.store svg{flex:none;width:28px;height:28px}
+.store span{display:block;font-size:1.12rem;font-weight:700;line-height:1.25}.store small{display:block;font-size:.76rem;font-weight:500;opacity:.8}
+@media (max-width:480px){.stores{gap:10px}.store{min-width:0;padding:9px 13px;gap:8px}.store svg{width:22px;height:22px}.store span{font-size:.95rem}}
+.mail{display:inline-block;padding:10px 20px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font-weight:600;word-break:break-all}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:.9rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+details summary{cursor:pointer}
+.topright{display:flex;align-items:center;gap:14px}
+.langmenu{position:relative}
+.langmenu summary{list-style:none;display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.9rem;background:var(--card)}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu[open] summary{color:var(--fg)}
+.langmenu .langs{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:10;width:min(480px,calc(100vw - 32px));max-height:min(70vh,520px);overflow:auto;
+  margin:0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+@media (max-width:560px){.top a.sub,.top a.xlink{display:none}.topright{gap:8px}.dl{padding:6px 12px}.langmenu summary{padding:9px}.langmenu summary span{display:none}}
+@media (max-width:380px){.brand{font-size:.9rem;gap:7px}.brand img{width:26px;height:26px}.dl{font-size:.85rem;padding:6px 10px}}
+@media (max-width:340px){.brand{font-size:.8rem;gap:5px}.topright{gap:5px}.dl{font-size:.8rem;padding:6px 8px}}
+.langs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px 16px}
+.langs a{color:var(--muted);text-decoration:none}.langs a[aria-current]{color:var(--fg);font-weight:700}.langs a:hover{color:var(--accent)}
+article h1{font-size:clamp(1.5rem,7.4vw,1.9rem);line-height:1.35;margin:28px 0 4px;overflow-wrap:break-word}
+article h2{text-align:start;font-size:1.15rem;margin:36px 0 8px}
+article ul{padding-inline-start:1.3em}
+.muted{color:var(--muted);font-size:.9rem}
+@media (min-width:721px){.coats li:nth-child(n+9){margin-top:22px}}
+@media (max-width:720px){.coats li:nth-child(9),.coats li:nth-child(10){margin-top:22px}}
+@media (max-width:720px){.top{position:relative;padding:6px 0}.langmenu{position:static}.langmenu .langs{inset-inline:0;width:auto;top:100%}.langmenu .langs a{display:block;padding:8px 0}.langmenu summary{min-width:44px;min-height:44px;justify-content:center}.dl{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:720px){.shots{grid-template-columns:1fr}.coats{grid-template-columns:1fr 1fr}.duo{gap:10px}.faq .card{grid-template-columns:1fr;gap:16px}}
+</style></head>
+<body><main class="wrap narrow">
+<div class="hero"><h1>Sunny Spot Cat</h1><p class="charm" lang="ja">ひだまりねこ</p><p>A free desktop pet for Mac and Windows. A tiny cat naps, kneads and plays on top of your windows.</p><p lang="ja">ウィンドウの上で暮らす、小さなねこ。Mac と Windows の、無料のデスクトップペットです。</p></div>
+<p style="margin:24px 0"><a href="/hidamaricat/en/"><img src="/hidamaricat/media/share/en.jpg" alt="Sunny Spot Cat" width="1200" height="630" style="display:block;width:100%;height:auto;border-radius:14px"></a></p>
+<ul class="langs"><li><a href="/hidamaricat/en/" hreflang="en" lang="en">English</a></li><li><a href="/hidamaricat/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/hidamaricat/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/hidamaricat/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a></li><li><a href="/hidamaricat/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/hidamaricat/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/hidamaricat/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/hidamaricat/es/" hreflang="es" lang="es">Español</a></li><li><a href="/hidamaricat/es-419/" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li><li><a href="/hidamaricat/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/hidamaricat/fr-CA/" hreflang="fr-CA" lang="fr-CA">Français (Canada)</a></li><li><a href="/hidamaricat/hr/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hidamaricat/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/hidamaricat/hu/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/hidamaricat/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/hidamaricat/nb/" hreflang="nb" lang="nb">Norsk bokmål</a></li><li><a href="/hidamaricat/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/hidamaricat/pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/hidamaricat/pt-PT/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="/hidamaricat/ro/" hreflang="ro" lang="ro">Română</a></li><li><a href="/hidamaricat/sk/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hidamaricat/fi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/hidamaricat/sv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/hidamaricat/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/hidamaricat/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/hidamaricat/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hidamaricat/el/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/hidamaricat/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/hidamaricat/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hidamaricat/he/" hreflang="he" lang="he">עברית</a></li><li><a href="/hidamaricat/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hidamaricat/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/hidamaricat/th/" hreflang="th" lang="th">ไทย</a></li><li><a href="/hidamaricat/zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">中文（简体）</a></li><li><a href="/hidamaricat/zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">中文（繁體）</a></li><li><a href="/hidamaricat/ko/" hreflang="ko" lang="ko">한국어</a></li></ul>
+<p class="muted" style="margin:32px 0">© 2026 Mitsuo Yamamoto · <a href="https://x.com/SunnySpotCatApp" rel="me">𝕏 @SunnySpotCatApp</a></p></main></body></html>
